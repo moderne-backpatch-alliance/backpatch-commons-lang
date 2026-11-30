@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 3.17.0.1-backpatch-00001
+baseline: v3.17.0+backpatch.baseline
+fixes:
+  - cve: CVE-2025-48924
+    upstream_fix_url: https://github.com/apache/commons-lang/commit/b424803abdb2bec818e4fbcb251ce031c22aca53
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-48924
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-commons-lang/commit/b8c949d
+    basis: adapted
+    artifacts:
+      - org.apache.commons:commons-lang3
+    note: New in this release; ported onto 3.17.0; fixed at 3.17.0.1-backpatch-00001 (backpatch-commons-lang@b8c949d).
+tests:
+  commit: b8c949d4453211e6585099b939a4474bcf1c5db7
+  command: mvn -B -T1 -Drat.skip=true -Djapicmp.skip=true -Danimal.sniffer.skip=true -Dcyclonedx.skip=true -Dspotbugs.skip=true -Dpmd.skip=true -Dcheckstyle.skip=true -Djacoco.skip=true -Dossindex.skip=true -DargLine=-Xmx512m -Xss256k --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
+  report: commons-lang3-3.17.0.1-backpatch-00001-tests.zip
+  report_sha256: b115285acff307f010c1114169c0b582848cb26325ba2101b2f8b5c3c4e7dbca
+  result: pass
+  note: 11514 tests at the patch commit, 43 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.16 (Central's 3.17.0 jar names Build-Jdk-Spec 17). The suite's JVM runs with -Xss256k (the pom's argLine plus a 256 KiB thread stack), so upstream's ClassUtilsOssFuzzTest overflows the stack without the fix; on the default stack it passes either way.
